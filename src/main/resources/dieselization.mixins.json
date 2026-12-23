@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "mods.dieselization.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LayeredCauldronBlockMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

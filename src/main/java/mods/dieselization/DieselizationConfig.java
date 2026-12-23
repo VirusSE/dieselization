@@ -54,6 +54,8 @@ public class DieselizationConfig {
         public static ModConfigSpec.IntValue DIESEL_GENERATOR_FE_PER_TICK;
         public static ModConfigSpec.IntValue DIESEL_GENERATOR_FUEL_USAGE;
         public static ModConfigSpec.IntValue MAX_DIESEL_STORAGE;
+        public static ModConfigSpec.IntValue CAULDRON_BOIL_SECONDS;
+        public static ModConfigSpec.IntValue CAULDRON_MELT_SECONDS;
 
         private static void  init(ModConfigSpec.Builder builder) {
             builder.push("server");
@@ -72,6 +74,14 @@ public class DieselizationConfig {
             MAX_DIESEL_STORAGE = builder
                     .comment("Maximale Dieselmenge, die der Generator speichern kann.")
                     .defineInRange("maxDieselStorage", 16000, 1000, 1_000_000);
+
+            CAULDRON_BOIL_SECONDS = builder
+                    .comment("Sekunden, bis ein Wasserkessel ueber einer Hitzequelle (Speed 1.0) kocht.")
+                    .defineInRange("cauldronBoilSeconds", 30, 1, 3600);
+
+            CAULDRON_MELT_SECONDS = builder
+                    .comment("Sekunden, bis Pulverschnee in einem Kessel ueber einer Hitzequelle (Speed 1.0) zu Wasser schmilzt.")
+                    .defineInRange("cauldronMeltSeconds", 30, 1, 3600);
             builder.pop();
         }
 
