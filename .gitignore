@@ -22,5 +22,4 @@ eclipse
 run
 runs
 run-data
-
-repo
+src/generated
