@@ -1,6 +1,15 @@
 package mods.dieselization;
 
 import mods.dieselization.api.core.DieselizationConstants;
+import mods.dieselization.block.DieselizationBlocks;
+import mods.dieselization.data.maps.DieselizationDataMaps;
+import net.minecraft.client.renderer.BiomeColors;
+import mods.dieselization.capability.DieselizationCapabilities;
+import mods.dieselization.screen.tender.SteamTenderScreen;
+import mods.dieselization.client.renderer.entity.cart.SteamTenderRenderer;
+import mods.railcraft.world.item.LocomotiveItem;
+import net.minecraft.util.FastColor;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import mods.dieselization.client.model.DieselizationLayerDefinition;
 import mods.dieselization.client.renderer.entity.cart.DieselLocomotiveRenderer;
 import mods.dieselization.client.renderer.entity.cart.DieselShunterLocomotiveRenderer;
@@ -47,6 +56,7 @@ public class Dieselization {
     public Dieselization(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(DieselizationCapabilities::register);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
@@ -56,6 +66,8 @@ public class Dieselization {
         DieselizationCreativeModeTabs.register(modEventBus);
 
         DieselizationItems.register(modEventBus);
+        DieselizationBlocks.register(modEventBus);
+        DieselizationDataMaps.register(modEventBus);
         //DieselizationBlocks.register(modEventBus);
 
         //DieselizationDataComponents.register(modEventBus);
@@ -88,6 +100,7 @@ public class Dieselization {
             event.accept(DieselizationItems.FUEL_FILTER);
             event.accept(DieselizationItems.DIESEL_LOCOMOTIVE);
             event.accept(DieselizationItems.DIESEL_SHUNTER_LOCOMOTIVE);
+            event.accept(DieselizationItems.STEAM_TENDER);
             event.accept(DieselizationItems.LOCOMOTIVE_WRENCH);
         }
     }
@@ -121,12 +134,35 @@ public class Dieselization {
 
         @SubscribeEvent
         public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event) {
-            //
+            event.registerEntityRenderer(DieselizationEntities.STEAM_TENDER.get(), SteamTenderRenderer::new);
+        }
+
+        @SubscribeEvent
+        public static void registerBlockColors(RegisterColorHandlersEvent.Block event) {
+            // Same biome water tint as the vanilla water cauldron.
+            event.register((state, level, pos, tintIndex) ->
+                            level != null && pos != null ? BiomeColors.getAverageWaterColor(level, pos) : -1,
+                    DieselizationBlocks.BOILING_CAULDRON.get());
+        }
+
+        @SubscribeEvent
+        public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+            // Same mapping as Railcraft locomotives: layer0 = primary color, layer1 = secondary color.
+            event.register((stack, tintIndex) -> {
+                var colors = LocomotiveItem.getColor(stack);
+                return switch (tintIndex) {
+                    case 0 -> FastColor.ARGB32.opaque(colors.primary().getMapColor().col);
+                    case 1 -> FastColor.ARGB32.opaque(colors.secondary().getMapColor().col);
+                    default -> -1;
+                };
+            }, DieselizationItems.DIESEL_LOCOMOTIVE.get(), DieselizationItems.DIESEL_SHUNTER_LOCOMOTIVE.get(),
+                    DieselizationItems.STEAM_TENDER.get());
         }
 
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
             event.register(DieselizationMenuTypes.DIESEL_LOCOMOTIVE.get(), DieselLocomotiveScreen::new);
+            event.register(DieselizationMenuTypes.STEAM_TENDER.get(), SteamTenderScreen::new);
         }
     }
 }
