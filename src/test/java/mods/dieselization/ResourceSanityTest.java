@@ -82,6 +82,21 @@ class ResourceSanityTest {
         }
     }
 
+    /**
+     * The generated en_us and de_de files must contain the same keys with non-empty values. The files come from
+     * DataGen (src/generated is not versioned), so the test is skipped until {@code ./gradlew runData} has run.
+     */
+    @Test
+    void languageFilesHaveSameKeys() throws IOException {
+        Path lang = Path.of("src/generated/resources/assets/dieselization/lang");
+        org.junit.jupiter.api.Assumptions.assumeTrue(Files.exists(lang.resolve("en_us.json"))
+                && Files.exists(lang.resolve("de_de.json")), "run ./gradlew runData first");
+        var en = com.google.gson.JsonParser.parseString(Files.readString(lang.resolve("en_us.json"))).getAsJsonObject();
+        var de = com.google.gson.JsonParser.parseString(Files.readString(lang.resolve("de_de.json"))).getAsJsonObject();
+        assertTrue(en.keySet().equals(de.keySet()), "Key mismatch en_us vs de_de: en=" + en.keySet() + " de=" + de.keySet());
+        de.entrySet().forEach(e -> assertTrue(!e.getValue().getAsString().isBlank(), "empty translation: " + e.getKey()));
+    }
+
     /** Regression: the tender GUI texture must match the 176x166 menu layout. */
     @Test
     void tenderGuiTextureHasMenuSize() throws IOException {

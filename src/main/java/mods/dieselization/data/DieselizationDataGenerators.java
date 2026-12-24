@@ -6,6 +6,7 @@ import mods.dieselization.data.providers.DieselizationBlockStateProvider;
 import mods.dieselization.data.providers.DieselizationBlockTagsProvider;
 import mods.dieselization.data.providers.DieselizationDataMapProvider;
 import mods.dieselization.data.providers.DieselizationEnglishLanguageProvider;
+import mods.dieselization.data.providers.DieselizationGermanLanguageProvider;
 import mods.dieselization.data.providers.DieselizationItemModelProvider;
 import mods.dieselization.data.providers.DieselizationRecipeProvider;
 import net.minecraft.data.PackOutput;
@@ -29,6 +30,7 @@ public final class DieselizationDataGenerators {
         generator.addProvider(event.includeClient(),
                 new DieselizationItemModelProvider(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(), new DieselizationEnglishLanguageProvider(output));
+        generator.addProvider(event.includeClient(), new DieselizationGermanLanguageProvider(output));
         generator.addProvider(event.includeClient(),
                 new DieselizationBlockStateProvider(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(), new DieselizationBlockTagsProvider(output, lookup,
