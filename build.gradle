@@ -18,6 +18,17 @@ version = mod_version
 group = mod_group_id
 
 repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
     // Add here additional repositories if required by some of the dependencies below.
     maven {
         name = 'JEI/Patchouli'
@@ -76,6 +87,12 @@ runs {
     client {
         // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+
+        // Automated tests: ./gradlew runClient -PquickPlayWorld=<save name> joins that world directly
+        // (used by scripts/dev-client.sh).
+        if (project.hasProperty('quickPlayWorld')) {
+            arguments.addAll '--quickPlaySingleplayer', project.property('quickPlayWorld')
+        }
     }
 
     server {
@@ -88,6 +105,8 @@ runs {
     // The gametest system is also enabled by default for other run configs under the /test command.
     gameTestServer {
         systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        // GameTests live in src/test (not shipped in the mod jar).
+        modSource project.sourceSets.test
     }
 
     data {
@@ -139,6 +158,14 @@ dependencies {
     // Dependencies for Railcraft Reborn as base mod
     implementation "curse.maven:railcraft-reborn-901491:$railcraft_id"
     //implementation "curse.maven:railcraft-reborn-901491:7411529:api"
+
+    //MPC-Server
+    // MCPFabric 0.9.0+1.21.1-neoforge (runtime-only so it isn't bundled into your mod)
+    runtimeOnly "maven.modrinth:eA63YgUh:itjsaGZj"
+
+    // Unit tests (pure logic, no Minecraft bootstrap): ./gradlew test
+    testImplementation "org.junit.jupiter:junit-jupiter:${jupiter_version}"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar
@@ -196,6 +223,14 @@ publishing {
         maven {
             url "file://${project.projectDir}/repo"
         }
+    }
+}
+
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
     }
 }
 
