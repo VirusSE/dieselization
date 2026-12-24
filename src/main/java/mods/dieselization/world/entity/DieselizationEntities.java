@@ -3,6 +3,7 @@ package mods.dieselization.world.entity;
 import mods.dieselization.api.core.DieselizationConstants;
 import mods.dieselization.entity.DieselLocomotive;
 import mods.dieselization.entity.DieselShunterLocomotive;
+import mods.dieselization.entity.SteamTenderMinecart;
 import mods.dieselization.screen.locomotive.VariablePoweredSteamLocomotive;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,6 +47,16 @@ public class DieselizationEntities {
                                     .clientTrackingRange(256)
                                     .updateInterval(2)
                                     .sized(0.98F, 1F)));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SteamTenderMinecart>> STEAM_TENDER =
+            deferredRegister.register("steam_tender",
+                    () -> create("steam_tender",
+                            EntityType.Builder
+                                    .<SteamTenderMinecart>of(SteamTenderMinecart::new, MobCategory.MISC)
+                                    .clientTrackingRange(8)
+                                    .updateInterval(2)
+                                    .sized(0.98F, 0.7F)
+                                    .passengerAttachments(0.3F)));
 
     private static <T extends Entity> EntityType<T> create(String registryName,
                                                            EntityType.Builder<T> builder) {

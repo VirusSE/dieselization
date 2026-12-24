@@ -5,6 +5,7 @@ import mods.dieselization.entity.DieselShunterLocomotive;
 import mods.dieselization.item.components.FuelFilterItem;
 import mods.dieselization.entity.DieselLocomotive;
 import mods.dieselization.screen.locomotive.VariablePoweredSteamLocomotive;
+import mods.dieselization.entity.SteamTenderMinecart;
 import mods.railcraft.api.item.MinecartFactory;
 import mods.railcraft.world.entity.vehicle.locomotive.SteamLocomotive;
 import mods.railcraft.world.item.LocomotiveItem;
@@ -51,6 +52,10 @@ public class DieselizationItems {
                                     .component(RailcraftDataComponents.LOCOMOTIVE_WHISTLE_PITCH,
                                             LocomotiveWhistlePitchComponent.NO_WHISTLE)));*/
 
+    public static final DeferredItem<Item> STEAM_TENDER = ITEMS.registerItem("steam_tender",
+            properties -> new SteamTenderItem(SteamTenderMinecart::new, properties.stacksTo(1)
+                    .component(RailcraftDataComponents.LOCOMOTIVE_COLOR,
+                            new LocomotiveColorComponent(DyeColor.LIGHT_GRAY, DyeColor.GRAY))));
     public static final DeferredItem<Item> FUEL_FILTER = ITEMS.register("fuel_filter", () -> new FuelFilterItem(new Item.Properties(), 0));
     public static final DeferredItem<Item> LOCOMOTIVE_WRENCH = registerBasic("locomotive_wrench");
     public static final DeferredItem<Item> HOTBULB_ENGINE = registerBasic("hotbulb_engine");

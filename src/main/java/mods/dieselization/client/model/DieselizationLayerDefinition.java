@@ -22,5 +22,10 @@ public class DieselizationLayerDefinition {
                 () -> DieselShunterLocomotiveModel.createBodyLayer(CubeDeformation.NONE));
         consumer.accept(DieselizationModelLayers.DIESEL_SHUNTER_LOCOMOTIVE_SNOW,
                 () -> DieselShunterLocomotiveModel.createBodyLayer(SNOW_DEFORMATION));
+
+        consumer.accept(DieselizationModelLayers.STEAM_TENDER,
+                () -> SteamTenderModel.createBodyLayer(CubeDeformation.NONE));
+        consumer.accept(DieselizationModelLayers.STEAM_TENDER_SNOW,
+                () -> SteamTenderModel.createBodyLayer(SNOW_DEFORMATION));
     }
 }

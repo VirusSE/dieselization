@@ -4,6 +4,8 @@ import mods.dieselization.api.core.DieselizationConstants;
 import mods.dieselization.entity.BaseFuelLocomotive;
 import mods.dieselization.entity.DieselLocomotive;
 import mods.dieselization.entity.DieselShunterLocomotive;
+import mods.dieselization.entity.SteamTenderMinecart;
+import mods.dieselization.screen.tender.SteamTenderMenu;
 import mods.dieselization.screen.locomotive.DieselLocomotiveMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +27,8 @@ public class DieselizationMenuTypes {
 
     public static final DeferredHolder<MenuType<?>, MenuType<DieselLocomotiveMenu>> DIESEL_LOCOMOTIVE =
             MENUS.register("diesel_locomotive", () -> entityMenu(BaseFuelLocomotive.class, DieselLocomotiveMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<SteamTenderMenu>> STEAM_TENDER =
+            MENUS.register("steam_tender", () -> entityMenu(SteamTenderMinecart.class, SteamTenderMenu::new));
     /*public static final DeferredHolder<MenuType<?>, MenuType<DieselLocomotiveMenu>> DIESEL_SHUNTER_LOCOMOTIVE =
             MENUS.register("diesel_shunter_locomotive", () -> entityMenu(DieselShunterLocomotive.class, DieselLocomotiveMenu::new));*/
 

@@ -17,6 +17,9 @@ public class DieselizationModelLayers {
     public static final ModelLayerLocation DIESEL_SHUNTER_LOCOMOTIVE = register("diesel_shunter_locomotive");
     public static final ModelLayerLocation DIESEL_SHUNTER_LOCOMOTIVE_SNOW = register("diesel_shunter_locomotive_snow");
 
+    public static final ModelLayerLocation STEAM_TENDER = register("steam_tender");
+    public static final ModelLayerLocation STEAM_TENDER_SNOW = register("steam_tender_snow");
+
     private static ModelLayerLocation register(String model) {
         return register(model, "main");
     }
