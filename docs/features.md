@@ -53,6 +53,28 @@ Jeder Eintrag in der `DieselFuelData`-DataMap (serialisiert per `Codec`) definie
   * 16-cylinder (Heavy Road, Booster)
 * Gas-Turbine (Heavy Road, Booster)
 
+#### 2.2.1.1 Hot-Bulb Engine
+
+The hot bulb engine ist simple and doesn't need any high Tech. It's the first Power plant and can burn all sorts of fuel. The engine produces only a Low amount of power. 
+
+##### Recipe
+
+| | IP| |
+|IB|IP| II|
+| |IP| |
+
+* IB ... Iron Block
+* II ... Iron Ingot
+* IP ... Iron Platte
+
+#### 2.2.1.2 2-stroke Engines
+
+The 2-stroke Engine is a major step forward. Ist produces way more Torque and Power with less fuel consumption the its predecessor. 
+
+##### Recipe
+
+
+
 ### 2.2.2 Tuningkomponenten
 
 * Fuel-Filter
